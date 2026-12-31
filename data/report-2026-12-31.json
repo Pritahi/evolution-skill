@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-31",
+  "timezone": "Asia/Calcutta",
+  "generated_from": "goal journal summaries (no raw private chat dump)",
+  "cycle": "daily 21:30 Evolution Skill review",
+  "threads": [
+    {
+      "thread": "Freelancer logo contests",
+      "slug": "freelancer-logo-contests",
+      "status": "pending",
+      "today": "Last sweep 0 submit; cutoff #2813831. JC Builders #85 Passed vs Eureka #656 1-star comparative lesson already promoted into G5 rubric.",
+      "blocker": "No strict live Open + AI-allowed logo qualifier in last sweep; Eureka re-entry free allowance exhausted (membership-gated, never buy).",
+      "next": "Fresh signed-in check above cutoff; image 1 = one huge clean logo, no collage/micro-text, AI disclosure verbatim.",
+      "evidence_ref": "G5"
+    },
+    {
+      "thread": "Hackathon deadlines",
+      "slug": "hackathon-deadlines",
+      "status": "blocked",
+      "today": "Stellar ProofEscrow build complete: public repo, Soroban contract and deploy/approve/release tx hashes ready in README. BUIDL not submitted yet.",
+      "blocker": "DoraHacks Google sign-in 2-Step prompt expired (26 gone, fresh 99 relayed); close 1 Jan 22:30 IST.",
+      "next": "On owner tap confirmation finish login, Register + Submit BUIDL, verify on-page confirmation. L'Oreal team-of-3 is a solo blocker, no fake team.",
+      "evidence_ref": "G16"
+    },
+    {
+      "thread": "SaaS ideas",
+      "slug": "saas-ideas",
+      "status": "pending",
+      "today": "Resend live API test PASS: mail reached Gmail INBOX, disposable key created via downloaded file, used once, deleted and verified; 3 pre-existing keys untouched. Owner decided: no domain purchase, test domain-less.",
+      "blocker": "Production-ready still false without owner domain SPF/DKIM for outside users; OAuth credentials, deployed-frontend e2e and classic signup-confirmation still pending.",
+      "next": "Continue domain-less flow tests with disposable keys + cleanup; 1 Jan 09:00 verified checklist only.",
+      "evidence_ref": "G9"
+    },
+    {
+      "thread": "Mr Beast Vyro",
+      "slug": "mr-beast-vyro",
+      "status": "blocked",
+      "today": "Vyro campaigns showed India region block. Ssemble Fine Structure checked read-only ($1/1K, TikTok+Instagram Reels, min 1,000 views). Wrong ready status corrected: generic Fire AMC tiles are not AI-agents topic tiles, clicked 'Fewer than 8', page now 'Not yet'.",
+      "blocker": "Warm-up gate: need 8+ AI-agents tiles among first 12 before posting (3-7 days honest warm-up). Platform-level India/Stripe payout eligibility not re-verified.",
+      "next": "Owner chooses honest Instagram warm-up then recount, or a campaign without this gate. No clip/post until ready recheck + explicit yes.",
+      "evidence_ref": "G20"
+    },
+    {
+      "thread": "Daily video feed",
+      "slug": "daily-video-feed",
+      "status": "done",
+      "today": "31 Dec morning feed delivered in its usual topics; no verified Facebook video link added that day.",
+      "blocker": null,
+      "next": "1 Jan 09:00 next feed, no repeats of already watched videos.",
+      "evidence_ref": "G19"
+    },
+    {
+      "thread": "What People Are Saying",
+      "slug": "what-people-are-saying",
+      "status": "done",
+      "today": "31 Dec digest delivered: QRCodeStack MRR pair as cleanest recurring proof (smaller, declining); Bible Saga MRR not stated so not quoted; LaunchDirectories one-time excluded as SaaS proof. HN counts refreshed with no new thesis.",
+      "blocker": null,
+      "next": "1 Jan 09:00 digest check, lead with new since last delivery only.",
+      "evidence_ref": "G13"
+    },
+    {
+      "thread": "Learning money",
+      "slug": "learning-money",
+      "status": "pending",
+      "today": "Electrician segment closed by owner (31 Dec 00:48: electricians do not need software/service). Fresh Ahmedabad banquet venues top-5 shortlisted as highest-loss untried segment; IVF and immigration as backups. No calls placed.",
+      "blocker": "Calling waits for owner yes; Wajo country/credits must be verified first, no purchase without approval.",
+      "next": "If approved call banquet top-5 via Wajo only, one call each, no price, report exact outcomes.",
+      "evidence_ref": "G23"
+    },
+    {
+      "thread": "SSC English",
+      "slug": "ssc-english",
+      "status": "pending",
+      "today": "508-word list complete. 120-rules Gujarati PDF delivered earlier; mixed revision 5/10, targeted 4/6. 'suspected ___ being a spy' still answered 'after' wrongly (correct: of); 'accused ___ breaking the rules' answer still pending.",
+      "blocker": "Transfer not yet proven: true-subject finding and suspected/accused-of pair need fresh check questions, not repeats.",
+      "next": "One-by-one practice: Gujarati first, then Gujarati-English difference, then full rule; new transfer items for -of pairs.",
+      "evidence_ref": "G7"
+    }
+  ]
+}
