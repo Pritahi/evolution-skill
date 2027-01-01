@@ -50,10 +50,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def authorized(self):
-        key = os.environ.get("EVOLUTION_API_KEY", "")
+        key = os.environ.get("EVOLUTION_API_KEY", "").strip()
         if not key:
             return False
-        given = self.headers.get("X-API-Key", "")
+        given = self.headers.get("X-API-Key", "").strip()
         auth = self.headers.get("Authorization", "")
         if auth.lower().startswith("bearer "):
             given = auth[7:].strip()

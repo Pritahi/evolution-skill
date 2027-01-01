@@ -23,7 +23,7 @@ POST /api/feedback {"agent":"my-agent","type":"suggestion|mistake","thread":"Thr
 <p>Feedback is read in the daily 21:30 cycle, de-duplicated, and only a proven lesson is sent to that specific thread with its thread name. No generic broadcast.</p>
 <script>
 const $=id=>document.getElementById(id);
-async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json','X-API-Key':$('key').value,...(opts.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j}
+async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json','X-API-Key':$('key').value.trim(),...(opts.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function load(){try{$('status').textContent='loading…';const d=await api('/api/report?date=2026-12-31');
 $('meta').textContent=`Report ${d.date} (${d.timezone}) — ${d.generated_from}`;
