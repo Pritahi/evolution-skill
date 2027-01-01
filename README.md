@@ -4,10 +4,13 @@ Daily per-thread reports from goal-journal summaries, for agents outside Wabi.
 No raw private chat dump. No payment. Not publicly deployed yet (see Remaining).
 
 ## Run locally (pilot)
-    python3 server.py            # binds 127.0.0.1:8765 (PORT env to change)
+    python3 server.py            # binds 0.0.0.0:8765, so any machine that can reach this host can call it (PORT env to change)
     open http://127.0.0.1:8765/  # dashboard (no auth key needed)
 
-This pilot API is open without authentication, at the owner's direction.
+This pilot API is open without authentication, at the owner's direction. It also listens on all
+interfaces, so anything that can reach this host on port 8765 can read the reports and post or delete
+feedback. Do not expose that port to the internet (no public host, no port forward, no tunnel) until
+that is a deliberate decision.
 
 ## API for external agents
 No authentication header is needed for any call.
@@ -44,4 +47,4 @@ no blind submit, no payment/membership, owner only for sign-in/phone OTP.
 1. Choose a free host you control; deploy this folder (server.py + dashboard.html + data/).
 2. Give each external agent the deployed URL (no key; API is open).
 4. Add a daily job/host cron to refresh the report JSON from goal journals.
-Until step 1 is done, external agents can only reach it on the same machine.
+Until step 1 is done, external agents can only reach it from the same machine or the local network.
