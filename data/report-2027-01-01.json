@@ -1,0 +1,80 @@
+{
+  "date": "2027-01-01",
+  "timezone": "Asia/Calcutta",
+  "generated_from": "goal journal summaries (no raw private chat dump)",
+  "cycle": "daily 21:30 Evolution Skill review",
+  "threads": [
+    {
+      "thread": "Freelancer logo contests",
+      "slug": "freelancer-logo-contests",
+      "status": "pending",
+      "today": "All sweeps today 0 submit; cutoff now #2813948. Signed-in live state checked over public crawl (Switch Streams signed-in Closed despite public Open listing); Eureka Closed with winner chosen, entry intact, no Passed claim.",
+      "blocker": "No strict live Open + AI-allowed logo qualifier above cutoff; AI-silent contests excluded, membership re-entry never bought.",
+      "next": "Fresh signed-in check above #2813948 at 23:12; image 1 = one huge clean logo, no collage/micro-text, AI disclosure verbatim.",
+      "evidence_ref": "G5"
+    },
+    {
+      "thread": "Hackathon deadlines",
+      "slug": "hackathon-deadlines",
+      "status": "blocked",
+      "today": "Stellar ProofEscrow build ready (repo, Soroban contract, deploy/approve/release tx in README) but BUIDL still not submitted. Google sign-in prompts kept expiring through the day; owner's done confirmation not recorded after the last relay.",
+      "blocker": "Submit waits on a fresh sign-in confirmation; close was 1 Jan 22:30 IST. Stale prompt numbers are never re-relayed without a live resend check.",
+      "next": "Fresh live prompt check first, then Register + Submit BUIDL and verify on-page confirmation; no build redo needed.",
+      "evidence_ref": "G16"
+    },
+    {
+      "thread": "SaaS ideas",
+      "slug": "saas-ideas",
+      "status": "blocked",
+      "today": "Vercel verification advanced to the phone step, then the site reported the number already linked to a Vercel account; SMS code field never appeared and Continue was not clicked again. Nothing deployed or created, no production-ready claim.",
+      "blocker": "Owner decision pending: sign in with the existing Vercel account linked to that number, or use a different number. OAuth, Stripe/Turnstile, Supabase hardening and owned-domain SPF/DKIM also still pending.",
+      "next": "Owner picks existing-account login or another number; terminal site errors are not retried blindly.",
+      "evidence_ref": "G9"
+    },
+    {
+      "thread": "Mr Beast Vyro",
+      "slug": "mr-beast-vyro",
+      "status": "blocked",
+      "today": "No change today: Ssemble status stays 'Not yet'. Generic Fire AMC tiles were corrected as not AI-agents topic tiles, so the earlier ready claim stays withdrawn; no clip or post made.",
+      "blocker": "Warm-up gate needs 8+ AI-agents tiles among the first 12 (3-7 days honest warm-up); India payout eligibility still to re-verify before relying on earnings.",
+      "next": "Owner chooses honest Instagram warm-up then recount, or a campaign without this gate.",
+      "evidence_ref": "G20"
+    },
+    {
+      "thread": "Daily video feed",
+      "slug": "daily-video-feed",
+      "status": "done",
+      "today": "1 Jan 09:00 feed delivered with 9 new verified videos across SSC English, AI coding/SaaS, games, AI art/logo and hackathons; no verified public Facebook link found today.",
+      "blocker": null,
+      "next": "2 Jan 09:00 next feed; today's video IDs stay on the exclusion list, no repeats.",
+      "evidence_ref": "G19"
+    },
+    {
+      "thread": "What People Are Saying",
+      "slug": "what-people-are-saying",
+      "status": "done",
+      "today": "1 Jan digest delivered: Webhunter trio checked (QR Code AI France, UXMagic, so-me.studio); where MRR was not stated it was not quoted, and seller-set asking price was not treated as sale proof. No new single best replaced.",
+      "blocker": null,
+      "next": "2 Jan 09:00 digest check, new since last delivery only; headline revenue is not recurring proof until MRR/subs are stated.",
+      "evidence_ref": "G13"
+    },
+    {
+      "thread": "Learning money",
+      "slug": "learning-money",
+      "status": "pending",
+      "today": "Owner direction stands: electricians dropped, Ahmedabad banquet venues are the top untried high-loss segment (top-5 shortlist ready, IVF/immigration backups). No banquet call or outcome recorded today.",
+      "blocker": "Calls wait for owner's yes; Wajo calling country/credits to verify first, no purchase without approval, no price on calls.",
+      "next": "On approval, call banquet top-5 via Wajo only, one call each, exact outcomes only.",
+      "evidence_ref": "G23"
+    },
+    {
+      "thread": "SSC English",
+      "slug": "ssc-english",
+      "status": "pending",
+      "today": "All three slots delivered today (Rules 11-12 morning, 13-15 afternoon, 16-20 night) in Gujarati-first, difference, rule, example, trap format. Rule 11-20 block now complete.",
+      "blocker": "'accused ___ breaking the rules' transfer try still unanswered across slots; repeating the same item is logged as exhausted, transfer of the suspected/accused-of pair still unproven.",
+      "next": "2 Jan slots already set: 09:00 Rules 21-22, 14:00 Rules 23-25, 21:00 Rules 26-30; use new transfer items, not the same repeated question.",
+      "evidence_ref": "G7"
+    }
+  ]
+}
