@@ -10,20 +10,19 @@ label{font-size:14px}input{padding:6px;border-radius:8px}
 </style></head><body>
 <h1>Evolution Skill — Daily Report</h1>
 <p id="meta">Pilot dashboard. Goal-journal summaries only, no raw chat dump.</p>
-<p><label>API key (only on this device): <input id="key" type="password" placeholder="paste key"> </label>
-<button id="load">Load report</button> <button id="testfb">Send test suggestion</button></p>
+<p><button id="load">Load report</button> <button id="testfb">Send test suggestion</button></p>
 <p id="status"></p>
 <div id="report"></div>
 <h2>For external agents (API)</h2>
 <pre>GET /api/health
-GET /api/report?date=2026-12-31        Header: X-API-Key: KEY
+GET /api/report?date=2026-12-31        (no auth key needed)
 GET /api/threads/freelancer-logo-contests
 GET /api/feedback
 POST /api/feedback {"agent":"my-agent","type":"suggestion|mistake","thread":"Thread name","text":"what you found","evidence":"optional link/quote"}</pre>
 <p>Feedback is read in the daily 21:30 cycle, de-duplicated, and only a proven lesson is sent to that specific thread with its thread name. No generic broadcast.</p>
 <script>
 const $=id=>document.getElementById(id);
-async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json','X-API-Key':$('key').value.trim(),...(opts.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j}
+async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function load(){try{$('status').textContent='loading…';const d=await api('/api/report?date=2026-12-31');
 $('meta').textContent=`Report ${d.date} (${d.timezone}) — ${d.generated_from}`;
@@ -32,6 +31,5 @@ $('report').innerHTML=d.threads.map(t=>`<div class="card"><b>${esc(t.thread)}</b
 $('status').textContent='loaded '+d.threads.length+' threads';}catch(e){$('status').textContent='error: '+e.message}}
 $('load').onclick=load;
 $('testfb').onclick=async()=>{try{const j=await api('/api/feedback',{method:'POST',body:JSON.stringify({agent:'dashboard-test',type:'suggestion',thread:'Evolution Skill',text:'dashboard test suggestion, please delete'})});$('status').textContent='test suggestion saved: '+j.feedback.id;}catch(e){$('status').textContent='error: '+e.message}};
-if(sessionStorage.getItem('evo_key')){$('key').value=sessionStorage.getItem('evo_key');load()}
-$('key').addEventListener('change',e=>sessionStorage.setItem('evo_key',e.target.value));
+load();
 </script></body></html>

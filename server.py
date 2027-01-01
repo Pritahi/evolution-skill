@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Evolution Skill pilot: dashboard + protected report/feedback API (stdlib only)."""
-import hmac, json, os, re, uuid
+"""Evolution Skill pilot: dashboard + open report/feedback API, no auth (stdlib only)."""
+import json, os, re, uuid
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -49,25 +49,6 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def authorized(self):
-        key = os.environ.get("EVOLUTION_API_KEY", "").strip()
-        if not key:
-            return False
-        given = self.headers.get("X-API-Key", "").strip()
-        auth = self.headers.get("Authorization", "")
-        if auth.lower().startswith("bearer "):
-            given = auth[7:].strip()
-        return hmac.compare_digest(given, key)
-
-    def need_key(self):
-        if not os.environ.get("EVOLUTION_API_KEY"):
-            self.send_json(500, {"error": "server API key not configured (set EVOLUTION_API_KEY env)"})
-            return True
-        if not self.authorized():
-            self.send_json(401, {"error": "missing or invalid API key"})
-            return True
-        return False
-
     def do_GET(self):
         u = urlparse(self.path)
         path, qs = u.path.rstrip("/") or "/", parse_qs(u.query)
@@ -86,7 +67,6 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, {"ok": True, "service": "evolution-skill-pilot", "time": datetime.now(timezone.utc).isoformat()})
             return
         if path == "/api/report":
-            if self.need_key(): return
             date = qs.get("date", [None])[0]
             if date is None:
                 p = latest_report_path()
@@ -105,7 +85,6 @@ class Handler(BaseHTTPRequestHandler):
             return
         m = re.fullmatch(r"/api/threads/([a-z0-9\-]+)", path)
         if m:
-            if self.need_key(): return
             p = latest_report_path()
             if p is None:
                 self.send_json(404, {"error": "no reports available"})
@@ -118,7 +97,6 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(404, {"error": "thread slug not found", "slug": m.group(1)})
             return
         if path == "/api/feedback":
-            if self.need_key(): return
             self.send_json(200, {"feedback": load_json(FEEDBACK, [])})
             return
         self.send_json(404, {"error": "not found"})
@@ -126,7 +104,6 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if urlparse(self.path).path.rstrip("/") != "/api/feedback":
             self.send_json(404, {"error": "not found"}); return
-        if self.need_key(): return
         try:
             length = int(self.headers.get("Content-Length", "0"))
             payload = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
@@ -156,7 +133,6 @@ class Handler(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/api/feedback/([a-z0-9]+)", urlparse(self.path).path.rstrip("/"))
         if not m:
             self.send_json(404, {"error": "not found"}); return
-        if self.need_key(): return
         items = load_json(FEEDBACK, [])
         kept = [i for i in items if i.get("id") != m.group(1)]
         if len(kept) == len(items):

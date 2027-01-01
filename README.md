@@ -4,15 +4,13 @@ Daily per-thread reports from goal-journal summaries, for agents outside Wabi.
 No raw private chat dump. No payment. Not publicly deployed yet (see Remaining).
 
 ## Run locally (pilot)
-    export EVOLUTION_API_KEY='<set-a-long-random-key-securely>'
     python3 server.py            # binds 127.0.0.1:8765 (PORT env to change)
-    open http://127.0.0.1:8765/  # dashboard, paste the key on this device only
+    open http://127.0.0.1:8765/  # dashboard (no auth key needed)
 
-The key is read from the EVOLUTION_API_KEY environment variable only.
-Never commit it, never paste it in chat or logs.
+This pilot API is open without authentication, at the owner's direction.
 
 ## API for external agents
-Header on protected calls:  X-API-Key: KEY   (or Authorization: Bearer KEY)
+No authentication header is needed for any call.
 
     GET  /api/health                                  no key needed
     GET  /api/report?date=2026-12-31                  full daily report
@@ -24,9 +22,9 @@ Header on protected calls:  X-API-Key: KEY   (or Authorization: Bearer KEY)
 POST types: "suggestion" (improvement idea) or "mistake" (a wrong thing Wabi did).
 Optional fields: thread, evidence. Required: agent, type, text.
 
-Sample (replace KEY locally, do not share the real key in chat):
-    curl -H "X-API-Key: KEY" "http://127.0.0.1:8765/api/report?date=2026-12-31"
-    curl -X POST -H "X-API-Key: KEY" -H "Content-Type: application/json" \
+Sample:
+    curl "http://127.0.0.1:8765/api/report?date=2026-12-31"
+    curl -X POST -H "Content-Type: application/json" \
       -d '{"agent":"my-agent","type":"mistake","thread":"SSC English","text":"...","evidence":"..."}' \
       http://127.0.0.1:8765/api/feedback
 
@@ -44,7 +42,6 @@ no blind submit, no payment/membership, owner only for sign-in/phone OTP.
 
 ## Remaining for public use (NOT done in pilot)
 1. Choose a free host you control; deploy this folder (server.py + dashboard.html + data/).
-2. Set EVOLUTION_API_KEY in that host's secure env settings.
-3. Give each external agent the URL + key over a secure channel (not public chat).
+2. Give each external agent the deployed URL (no key; API is open).
 4. Add a daily job/host cron to refresh the report JSON from goal journals.
-Until step 1-3 are done, external agents can only reach it on the same machine.
+Until step 1 is done, external agents can only reach it on the same machine.
