@@ -8,9 +8,25 @@ from urllib.parse import urlparse, parse_qs
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-REPORTS = DATA / "report-2026-12-31.json"
 FEEDBACK = DATA / "feedback.json"
 DASHBOARD = ROOT / "dashboard.html"
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+REPORT_RE = re.compile(r"^report-(\d{4}-\d{2}-\d{2})\.json$")
+
+def report_paths():
+    """Every data/report-YYYY-MM-DD.json, newest date first (ISO names sort correctly)."""
+    try:
+        return sorted(
+            (p for p in DATA.iterdir() if REPORT_RE.fullmatch(p.name)),
+            key=lambda p: p.name,
+            reverse=True,
+        )
+    except OSError:
+        return []
+
+def latest_report_path():
+    paths = report_paths()
+    return paths[0] if paths else None
 
 def load_json(p, default):
     try:
@@ -71,17 +87,30 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/api/report":
             if self.need_key(): return
-            date = qs.get("date", ["2026-12-31"])[0]
-            p = DATA / f"report-{date}.json"
-            if not p.exists():
-                self.send_json(404, {"error": "no report for this date", "date": date})
-                return
+            date = qs.get("date", [None])[0]
+            if date is None:
+                p = latest_report_path()
+                if p is None:
+                    self.send_json(404, {"error": "no reports available"})
+                    return
+            else:
+                if not DATE_RE.fullmatch(date):
+                    self.send_json(400, {"error": "date must be YYYY-MM-DD", "date": date})
+                    return
+                p = DATA / f"report-{date}.json"
+                if not p.exists():
+                    self.send_json(404, {"error": "no report for this date", "date": date})
+                    return
             self.send_json(200, load_json(p, {}))
             return
         m = re.fullmatch(r"/api/threads/([a-z0-9\-]+)", path)
         if m:
             if self.need_key(): return
-            report = load_json(REPORTS, {})
+            p = latest_report_path()
+            if p is None:
+                self.send_json(404, {"error": "no reports available"})
+                return
+            report = load_json(p, {})
             for t in report.get("threads", []):
                 if t.get("slug") == m.group(1):
                     self.send_json(200, {"date": report.get("date"), "thread": t})
